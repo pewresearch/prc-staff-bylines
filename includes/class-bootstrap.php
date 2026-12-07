@@ -156,9 +156,14 @@ class Bootstrap {
 		new Research_Team_User( $this->get_loader() );
 		new Research_Team_Setup_Field( $this->get_loader() );
 
-		if ( class_exists( 'Content_For_Agents\PRC_Bridge\LLMs_Txt' ) || class_exists( 'PRC\Platform\Markdown_For_Agents\LLMs_Txt' ) ) {
+		if ( class_exists( 'PRC\Platform\Llms_Txt\LLMs_Txt' ) ) {
 			require_once plugin_dir_path( __DIR__ ) . '/includes/class-llms-txt-section.php';
 			new Llms_Txt_Section( $this->get_loader() );
+		}
+
+		if ( defined( 'CONTENT_FOR_AGENTS_FILE' ) ) {
+			require_once plugin_dir_path( __DIR__ ) . '/includes/class-content-for-agents-integration.php';
+			new Content_For_Agents_Integration( $this->get_loader() );
 		}
 
 		// Blocks.
