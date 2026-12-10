@@ -65,7 +65,13 @@ class Research_Team_User {
 				'description'       => 'Slug of the research team this user belongs to.',
 				'type'              => 'string',
 				'single'            => true,
-				'show_in_rest'      => true,
+				// Edit context only: /wp/v2/users is public for published authors.
+				'show_in_rest'      => array(
+					'schema' => array(
+						'type'    => 'string',
+						'context' => array( 'edit' ),
+					),
+				),
 				'sanitize_callback' => array( self::class, 'sanitize' ),
 				'auth_callback'     => array( self::class, 'can_edit' ),
 			)
