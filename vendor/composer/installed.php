@@ -3,7 +3,7 @@
         'name' => 'prc/staff-bylines',
         'pretty_version' => 'dev-trunk',
         'version' => 'dev-trunk',
-        'reference' => 'a2bb42d164980305103f30dbeea74211761d2791',
+        'reference' => '649ca51edfb07a64f6db869cbec6677f4e2fce96',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'prc/staff-bylines' => array(
             'pretty_version' => 'dev-trunk',
             'version' => 'dev-trunk',
-            'reference' => 'a2bb42d164980305103f30dbeea74211761d2791',
+            'reference' => '649ca51edfb07a64f6db869cbec6677f4e2fce96',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
