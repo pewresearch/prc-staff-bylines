@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace PRC\Platform\Staff_Bylines;
 
-use PRC\Platform\Wp_Admin_Tours\Setup_Fields;
+use PRC\Platform\Wp_User_Onboarding\Setup_Fields;
 use WP_Error;
 use WP_User;
 
@@ -28,13 +28,13 @@ class Research_Team_Setup_Field {
 	 * @param Loader $loader The loader.
 	 */
 	public function __construct( Loader $loader ) {
-		$loader->add_filter( 'prc_wp_admin_tours_setup_fields', $this, 'register' );
+		$loader->add_filter( 'prc_wp_user_onboarding_setup_fields', $this, 'register' );
 	}
 
 	/**
 	 * Add the research team field.
 	 *
-	 * @hook prc_wp_admin_tours_setup_fields
+	 * @hook prc_wp_user_onboarding_setup_fields
 	 *
 	 * @param mixed $fields Registered fields.
 	 * @return mixed

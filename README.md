@@ -178,7 +178,7 @@ The flow always runs on the primary site, so the authorize URL and the redirect 
 
 ### ORCID in the welcome splash
 
-When ORCID is configured, the plugin adds an optional `orcid` step to the `prc-wp-admin-tours` welcome splash through `prc_wp_admin_tours_setup_fields`. The step uses the `popup_connect` field type. It shows a **Connect ORCID** button that opens the same OAuth popup for the user's linked staff record, and an **I don't have an ORCID iD** link.
+When ORCID is configured, the plugin adds an optional `orcid` step to the `prc-wp-user-onboarding` welcome modal through `prc_wp_user_onboarding_setup_fields`. The step uses the `popup_connect` field type. It shows a **Connect ORCID** button that opens the same OAuth popup for the user's linked staff record, and an **I don't have an ORCID iD** link.
 
 The step is complete when the user has no linked staff record, when the linked iD is authenticated, or when the user chose **I don't have an ORCID iD**. That choice is stored as a setup acknowledgment, so the splash does not ask again. `includes/class-orcid-setup-field.php` owns the step.
 
@@ -186,7 +186,7 @@ The step is complete when the user has no linked staff record, when the linked i
 
 Each user can store the research team they belong to in the `prc_research_team` user meta. The value is a `research-teams` term slug. Slugs are the same on every site, while term IDs are not. The meta is exposed in REST and is editable on the user profile screen as a **Research team** dropdown under **Staff profile**. The dropdown lists the `research-teams` terms from the primary site, minus the content sections `decoded`, `pew-research-center`, and `short-reads`. Saving an unknown slug stores nothing.
 
-The plugin also adds a `research_team` step to the `prc-wp-admin-tours` welcome splash. It uses the `select_confirm` field type, and it appears only for users linked to a staff record. The step looks up the research team on the linked staff post (the primary term, else the first term) and preselects it. The user confirms it or picks another team, then saves. **Not on a research team** is a valid answer. The step is complete when the user has a team saved or answered the step. `includes/class-research-team-user.php` owns the meta and profile field. `includes/class-research-team-setup-field.php` owns the step.
+The plugin also adds a `research_team` step to the `prc-wp-user-onboarding` welcome modal. It uses the `select_confirm` field type, and it appears only for users linked to a staff record. The step looks up the research team on the linked staff post (the primary term, else the first term) and preselects it. The user confirms it or picks another team, then saves. **Not on a research team** is a valid answer. The step is complete when the user has a team saved or answered the step. `includes/class-research-team-user.php` owns the meta and profile field. `includes/class-research-team-setup-field.php` owns the step.
 
 | Environment variable               | Description                                                           |
 | ---------------------------------- | --------------------------------------------------------------------- |
